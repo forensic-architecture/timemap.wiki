@@ -10,3 +10,26 @@ The way that we set up tabs in a sheet for timemap is by splitting it into two k
 
 * **Source tabs** - Source tabs do not need to be structured in any particular way. They should be designed first and foremost for human/researcher readability and workability.
 * **Export tabs** - As their name suggests, export tabs reference the data in source tabs and arrange it accordingly to export to a timemap instance. As a matter of good practice, _we only place referential data in export tabs_. This is done using the Excel-like expressions that Google Sheets offers. See the comments in the [EXPORT_EVENTS](https://docs.google.com/spreadsheets/d/1UC7DkCFeUXHfpUxUGruExwFbP4pqVBdJLOKfo6wDDGk/edit#gid=974355827) tabs for more information.
+
+### Datasheet Server Configuration
+
+To get the data from this sheet to a local timemap instance, we first need to set up a local datasheet server instance. Clone [the code](https://github.com/forensic-architecture/datasheet-server) and install dependencies with the following commands:
+
+```bash
+git clone https://github.com/forensic-architecture/datasheet-server
+cd datasheet-server
+npm install
+```
+
+To set up a server to use Google APIs, you'll need an account on the [Google Cloud Platform](https://console.cloud.google.com/home/dashboard). Once you have an account, [create a new project](https://console.cloud.google.com/projectcreate), and [enable the Sheets API](https://console.cloud.google.com/apis/library/sheets.googleapis.com) within it. In the same project, [create a new service account key](https://console.cloud.google.com/apis/credentials).
+
+The downloaded 'credentials.json' will contain information pertaining to your service account key, including the service account email and its private key. Once you have this file, copy [example.config.js](src/example.config.js) to a file named 'config.js' in the same directory, and replace the `email` and `privateKey` fields with those from the 'credentials.json` of your service account.
+
+[example.config.js](src/example.config.js) is prepopulated with a set of blueprinters to serve the data from the Example sheet appropriately. You should now be able to run a development instance of datasheet server with the following command:
+```bash
+npm run dev
+```
+
+### Timemap Configuration
+
+
