@@ -30,6 +30,33 @@ The downloaded 'credentials.json' will contain information pertaining to your se
 npm run dev
 ```
 
+If all is running appropriately, you should see some messages from nodemon followed by the following messages in terminal:
+```
+Enabling CORS in development...
+Connected to 1UC7DkCFeUXHfpUxUGruExwFbP4pqVBdJLOKfo6wDDGk.
+===================
+grant access to: {{your service account email}}
+===================
+Started on port 4040
+```
+
+Visit the following URL in a browser to pull the information from the example sheet: [http://localhost:4040/api/update](http://localhost:4040/api/update)
+
 ### Timemap Configuration
+Clone the repo and install dependencies:
 
+```bash
+git clone https://github.com/forensic-architecture/timemap
+cd timemap
+npm install
+```
 
+In order to get a local instance of timemap running, you currently need to sign up for a [Mapbox](https://www.mapbox.com/) account. Once you have this, copy [example.config.js](/example.config.js) to a file named 'config.js' in the same directory, and then copy the Mapbox token listed on your [account page](https://www.mapbox.com/account/) into the `MAPBOX_TOKEN` field.
+
+If you have a running instance of datasheet server at [http://localhost:4040](http://localhost:4040/api), then you should now be able to run a development instance of timemap that pulls the events that you loaded into the datasheet server.
+
+```bash
+npm run dev
+```
+
+Visit [http://localhost:8080](http://localhost:8080) to see the Timemap. (Note that the default display time is currently not configurable, so you will have to zoom out on the timeline to a breadth of 3 years to see any events on the map.
