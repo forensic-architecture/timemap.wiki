@@ -1,1 +1,12 @@
 This document walks through the steps to set a local instance of Timemap up in development in tandem with a local instance of [datasheet server](https://github.com/forensic-architecture/datasheet-server). The two together constitute and end-to-end infrastructure for serving the data from [this publicly available Google Sheet](https://docs.google.com/spreadsheets/d/1UC7DkCFeUXHfpUxUGruExwFbP4pqVBdJLOKfo6wDDGk). This sheet is designed as a barebones demo that can easily be adapted for more complex visualisations.
+
+This setup reflects the way that we have been using timemap, datasheet server, and Google Sheets internally at [Forensic Architecture](https://www.forensic-architecture.org/). In many investigations, it is useful to be able to visualise information in timemap at every stage of our research, as the density or scarcity of events in the axes of time and space informs how we work. For this reason, the easiest way to set up a server for timemap is by way of a datasheet server that presents data from a Google Sheet.
+
+### Structuring Sheet Data
+
+Take a moment to look over the structure of the data in [the example sheet](https://docs.google.com/spreadsheets/d/1UC7DkCFeUXHfpUxUGruExwFbP4pqVBdJLOKfo6wDDGk). For more information about the structure of individual tabs and cells, hover over the cells with yellow tags in the top right corner and read the comments. note that datasheet server can be used more generally to present data from _any sheet_ as an API. This sheet demonstrates only how to structure a sheet specifically to serve data to a timemap instance.
+
+The way that we set up tabs in a sheet for timemap is by splitting it into two kinds of tabs: **source tabs** and **export tabs**.
+
+* **Source tabs** - Source tabs do not need to be structured in any particular way. They should be designed first and foremost for human/researcher readability and workability.
+* **Export tabs** - As their name suggests, export tabs reference the data in source tabs and arrange it accordingly to export to a timemap instance. As a matter of good practice, _we only place referential data in export tabs_. This is done using the Excel-like expressions that Google Sheets offers. See the comments in the [EXPORT_EVENTS](https://docs.google.com/spreadsheets/d/1UC7DkCFeUXHfpUxUGruExwFbP4pqVBdJLOKfo6wDDGk/edit#gid=974355827) tabs for more information.
