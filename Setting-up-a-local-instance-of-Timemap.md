@@ -23,7 +23,7 @@ npm install
 
 To set up a server to use Google APIs, you'll need an account on the [Google Cloud Platform](https://console.cloud.google.com/home/dashboard). Once you have an account, [create a new project](https://console.cloud.google.com/projectcreate), and [enable the Sheets API](https://console.cloud.google.com/apis/library/sheets.googleapis.com) within it. In the same project, [create a new service account key](https://console.cloud.google.com/apis/credentials).
 
-The downloaded 'credentials.json' will contain information pertaining to your service account key, including the service account email and its private key. Once you have this file, copy [example.config.js](src/example.config.js) to a file named 'config.js' in the same directory, and replace the `email` and `privateKey` fields with those from the 'credentials.json` of your service account.
+The downloaded 'credentials.json' will contain information pertaining to your service account key, including the service account email and its private key. Once you have this file, copy [example.config.js](src/example.config.js) to a file named 'config.js' in the same directory, and replace the `email` and `privateKey` fields respectively with the values of the 'client_email' and the 'private_key' fields from the downloaded 'credentials.json` of your service account.
 
 [example.config.js](src/example.config.js) is prepopulated with a set of blueprinters to serve the data from the Example sheet appropriately. You should now be able to run a development instance of datasheet server with the following command:
 ```bash
