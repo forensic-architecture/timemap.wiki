@@ -40,7 +40,9 @@ grant access to: {{your service account email}}
 Started on port 4040
 ```
 
-Visit the following URL in a browser to pull the information from the example sheet: [http://localhost:4040/api/update](http://localhost:4040/api/update)
+Note that datasheet server doesn't have any UI at its root path (http://localhost:4040), so don't panic when this returns an error. You can confirm that the server is running by visiting [http://localhost:4040/api](https://localhost:4040/api), which should return a basic JSON.
+
+To pull the information from the example sheet to your local instance of datasheet server, visit the following URL in a browser: [http://localhost:4040/api/update](http://localhost:4040/api/update)
 
 ### Timemap Configuration
 Clone the repo and install dependencies:
