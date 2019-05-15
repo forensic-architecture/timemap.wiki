@@ -1,5 +1,7 @@
 ### Timemap and Datasheet-server Together
 
+This document also appears as a blog on our OSS page, which you can find [here](https://engineering.forensic-architecture.org/timemap-and-datsheet-server).
+
 This document details how to set up [timemap](https://github.com/forensic-architecture/timemap) and [datasheet server](https://github.com/forensic-architecture/datasheet-server) in development. If you already have a tested instance of timemap/datasheet-server and are ready to deploy it in production, see [our devops repository](https://github.com/forensic-architecture/devops/tree/master/timemap_datasheet).
 
 Timemap and datasheet-server work together to interactively serve geospatial events from a Google Sheet. The sheet must be formatted appropriately for this to work. This tutorial will walk you through setting up for [this example Google Sheet](https://docs.google.com/spreadsheets/d/1UC7DkCFeUXHfpUxUGruExwFbP4pqVBdJLOKfo6wDDGk), which is already appropriately formatted. Once you have this demo working, it is as easy as changing one line in configuration to point the application to a different datasheet.
