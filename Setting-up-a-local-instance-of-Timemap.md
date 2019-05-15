@@ -59,7 +59,7 @@ Now that the local instance of datasheet-server is running and connected to the 
 
 This should return the following success message:
 
-json```
+```json
 {"success":"All sheets updated"}
 ```
 
